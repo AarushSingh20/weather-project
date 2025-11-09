@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Test</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #map {
+            height: 400px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #667eea;
+            position: relative;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+        .error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Map Test Page</h1>
+        <div id="status" class="status">Testing map functionality...</div>
+        <div id="map"></div>
+        <div style="margin-top: 20px;">
+            <a href="weather.html?city=Noida" style="background: #667eea; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Go to Weather Page</a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const statusDiv = document.getElementById('status');
+        
+        function updateStatus(message, isError = false) {
+            statusDiv.textContent = message;
+            statusDiv.className = isError ? 'status error' : 'status';
+        }
+
+        // Test if Leaflet is loaded
+        if (typeof L === 'undefined') {
+            updateStatus('Leaflet library not loaded!', true);
+        } else {
+            updateStatus('Leaflet loaded successfully, initializing map...');
+            
+            try {
+                // Initialize map
+                const map = L.map('map').setView([28.5355, 77.3910], 12);
+                updateStatus('Map initialized, adding tile layer...');
+                
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
+                
+                // Add marker
+                L.marker([28.5355, 77.3910])
+                    .addTo(map)
+                    .bindPopup('Test Location: Noida')
+                    .openPopup();
+                
+                updateStatus('Map test completed successfully! Map should be visible above.');
+                
+                // Test map resize
+                setTimeout(() => {
+                    map.invalidateSize();
+                    console.log('Map size invalidated');
+                }, 500);
+                
+            } catch (error) {
+                updateStatus(`Map initialization error: ${error.message}`, true);
+                console.error('Map error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

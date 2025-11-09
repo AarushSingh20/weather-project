@@ -1,0 +1,32 @@
+{
+  "coord": { "lon": 77.33, "lat": 28.58 },
+  "weather": [
+    { "id": 800, "main": "Clear", "description": "clear sky", "icon": "01n" }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 293.31,
+    "feels_like": 291.67,
+    "temp_min": 293.31,
+    "temp_max": 293.31,
+    "pressure": 1015,
+    "humidity": 11,
+    "sea_level": 1015,
+    "grnd_level": 989
+  },
+  "visibility": 10000,
+  "wind": { "speed": 2.36, "deg": 320, "gust": 5.78 },
+  "clouds": { "all": 0 },
+  "dt": 1762611842,
+  "sys": {
+    "type": 1,
+    "id": 9165,
+    "country": "IN",
+    "sunrise": 1762564063,
+    "sunset": 1762603269
+  },
+  "timezone": 19800,
+  "id": 7279746,
+  "name": "Noida",
+  "cod": 200
+}

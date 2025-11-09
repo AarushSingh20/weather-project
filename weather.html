@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Details</title>
+    <link rel="stylesheet" href="weather.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="weather-info">
+            <div class="header-section">
+                <div class="header-left">
+                    <h1 id="city-name"></h1>
+                    <p id="date"></p>
+                    <div class="unit-toggle">
+                        <label for="unit-select">Units:</label>
+                        <select id="unit-select">
+                            <option value="metric">Metric (°C, m/s)</option>
+                            <option value="imperial">Imperial (°F, mph)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div id="map"></div>
+                </div>
+            </div>
+            
+            <div class="current-weather">
+                <div class="weather-icon-main">
+                    <div class="icon-placeholder">☀️</div>
+                </div>
+                <p id="temperature"></p>
+                <p id="weather-description"></p>
+                <div class="weather-details">
+                    <p id="humidity"></p>
+                    <p id="wind-speed"></p>
+                    <p id="uv-index"></p>
+                    <p id="dew-point"></p>
+                    <p id="visibility"></p>
+                </div>
+            </div>
+            <div class="hourly-forecast">
+                <h2>Hourly Forecast</h2>
+                <div id="hourly-chart"></div>
+            </div>
+            <div class="daily-forecast">
+                <h2>8-day forecast</h2>
+                <div id="daily-chart"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="weather.js"></script>
+</body>
+</html>

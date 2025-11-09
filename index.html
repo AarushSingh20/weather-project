@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hero">
+    <header class="site-header">
+      <div class="brand">
+        <img src="https://openweathermap.org/themes/openweathermap/assets/img/logo_white_cropped.png" alt="Logo" />
+        <span>Weather</span>
+      </div>
+      <a class="community-link" href="#">Join our community</a>
+    </header>
+
+    <main class="hero-content">
+      <h1 class="headline">Find the forecast fast</h1>
+      <p class="subhead">Search any city and get live weather.</p>
+
+      <form class="search-bar" onsubmit="return false;" aria-label="Search city">
+        <div class="input-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15.5 15.5L22 22" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10.5" cy="10.5" r="6.5" stroke="#64748b" stroke-width="2"/>
+            </svg>
+          </span>
+          <input type="text" id="city-input" placeholder="Search city" autocomplete="off" aria-autocomplete="list" aria-controls="city-suggestions" aria-expanded="false" />
+          <ul id="city-suggestions" class="suggestions" role="listbox" aria-label="City suggestions"></ul>
+        </div>
+        <button id="search-btn" class="search-btn" type="button" aria-label="Search city">Search</button>
+      </form>
+      <div class="hint">Press Enter or click Search</div>
+    </main>
+
+    <footer class="site-footer"></footer>
+  </div>
+
+  <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+/* Base */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: #0f172a;
+  background: radial-gradient(
+      1200px 600px at 80% 10%,
+      #a5b4fc 0%,
+      transparent 60%
+    ),
+    radial-gradient(900px 500px at 10% 80%, #93c5fd 0%, transparent 60%),
+    linear-gradient(180deg, #0ea5e9 0%, #1e3a8a 100%);
+}
+
+/* Front page background image (set path via --hero-bg-image) */
+:root {
+  --hero-bg-image: url("mock/images/240_F_1651869817_fij2Zjiq6LXCQnvJovoVLOKY54Vskl7B.jpg");
+}
+
+/* Layout */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  padding: 32px 20px;
+  position: relative;
+  overflow: hidden;
+  z-index: 0; /* establish stacking context */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+  z-index: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 165, 233, 0.35) 0%,
+    rgba(30, 58, 138, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+/* Ensure hero content sits above background layers */
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+.brand img {
+  height: 36px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+.brand span {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.community-link {
+  color: #e0e7ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.community-link:hover {
+  text-decoration: underline;
+}
+
+.hero-content {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  color: #f8fafc;
+}
+
+.headline {
+  font-size: clamp(28px, 6vw, 48px);
+  margin: 0 0 12px;
+}
+
+.subhead {
+  font-size: clamp(16px, 3vw, 20px);
+  opacity: 0.9;
+  margin: 0 0 24px;
+}
+
+.search-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+#city-input {
+  width: 100%;
+  padding: 12px 14px 12px 40px; /* room for icon */
+  font-size: 16px;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#city-input::placeholder {
+  color: #94a3b8;
+}
+#city-input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35);
+}
+
+.input-wrap {
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.search-btn,
+#search-btn {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(2, 132, 199, 0.35);
+}
+.search-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Elevate search bar when active */
+.search-bar:focus-within {
+  box-shadow: 0 24px 48px rgba(30, 58, 138, 0.35);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* unit-toggle removed on front page */
+
+.hint {
+  margin-top: 10px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.site-footer {
+  text-align: center;
+  color: #dbeafe;
+  margin-top: 24px;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .search-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.input-wrap {
+  position: relative;
+}
+
+/* Suggestions dropdown */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 20;
+  display: none;
+}
+.suggestions.show {
+  display: block;
+}
+.suggestions li {
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #0f172a;
+  border-radius: 8px;
+}
+.suggestions li:hover,
+.suggestions li.active {
+  background: #eff6ff;
+}
